@@ -31,22 +31,21 @@ public:
                 if(!(q.empty())){
                     q.push(NULL);
                     vec.push_back({});
-                    continue;
-                }
-                else{
-                    break;
                 }
             }
+            else{
+                if(temp->left != NULL){
+                    q.push(temp->left);
+                }
 
-            if(temp->left != NULL){
-                q.push(temp->left);
+                if(temp->right != NULL){
+                    q.push(temp->right);
+                }
+
+                vec.back().push_back(temp->val); 
             }
 
-            if(temp->right != NULL){
-                q.push(temp->right);
-            }
-
-            vec.back().push_back(temp->val); 
+            
         }
 
         for(int i=0; i<vec.size(); i++){
