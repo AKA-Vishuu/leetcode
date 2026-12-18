@@ -23,8 +23,8 @@ public:
         return (max(leftlen, rightlen)+1);
     }
     int diameterOfBinaryTree(TreeNode* root) {
-        int ans = 0;
-        int HeightOfTree = height(root, ans);
-        return ans;
+        int diameter = 0;
+        int HeightOfTree = height(root, diameter);
+        return diameter;
     }
 };
