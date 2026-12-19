@@ -15,25 +15,22 @@ public:
         if(root == NULL){
             return {};
         }
-
-        vector<vector<int>> vec;
-        vec.push_back({});
+        
+        vector<vector<int>> ans;
 
         queue<TreeNode*> q;
         q.push(root);
-        q.push(NULL);
 
+        int reverse = 0;
         while(!(q.empty())){
-            TreeNode* temp = q.front();
-            q.pop();
+            int size = q.size();
 
-            if(temp == NULL){
-                if(!(q.empty())){
-                    q.push(NULL);
-                    vec.push_back({});
-                }
-            }
-            else{
+            vector<int> vec(size);
+            
+            for(int i=0; i<size; i++){
+                TreeNode* temp = q.front();
+                q.pop();
+
                 if(temp->left != NULL){
                     q.push(temp->left);
                 }
@@ -42,18 +39,16 @@ public:
                     q.push(temp->right);
                 }
 
-                vec.back().push_back(temp->val); 
+                if((reverse%2) != 0){
+                    vec[size-i-1] = temp->val;
+                }
+                else{
+                    vec[i] = temp->val;
+                }
             }
-
-            
+            reverse++;
+            ans.push_back(vec);
         }
-
-        for(int i=0; i<vec.size(); i++){
-            if((i%2)!=0){
-                reverse(vec[i].begin(), vec[i].end());
-            }
-        }
-
-        return vec;
+        return ans;
     }
 };
