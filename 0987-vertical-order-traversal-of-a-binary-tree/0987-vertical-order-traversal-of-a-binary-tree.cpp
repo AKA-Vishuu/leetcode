@@ -11,12 +11,12 @@
  */
 class Solution {
 public:
-    void helper(TreeNode* root, map<int,map<int, multiset<int>>>& nodes, int row, int column){
+    void helper(TreeNode* root, map<int,map<int, priority_queue<int, vector<int>, greater<int>>>>& nodes, int row, int column){
         if(root == NULL){
             return;
         }
 
-        nodes[column][row].insert(root->val);
+        nodes[column][row].push(root->val);
 
         helper(root->left, nodes, row+1, column-1);
         helper(root->right, nodes, row+1, column+1);
@@ -24,17 +24,18 @@ public:
     }
     vector<vector<int>> verticalTraversal(TreeNode* root) {
         // column, row, data
-        map<int,map<int, multiset<int>>> nodes;
+        map<int,map<int, priority_queue<int, vector<int>, greater<int>>>> nodes;
 
         helper(root, nodes, 0, 0);
 
         vector<vector<int>> ans;
 
-        for(auto p: nodes){
+        for(auto& x: nodes){
             vector<int> vec;
-            for(auto q: p.second){
-                for(auto r: q.second){
-                    vec.push_back(r);
+            for(auto& pq: x.second){
+                while(!(pq.second.empty())){
+                    vec.push_back(pq.second.top());
+                    pq.second.pop();
                 }
             }
             ans.push_back(vec);
