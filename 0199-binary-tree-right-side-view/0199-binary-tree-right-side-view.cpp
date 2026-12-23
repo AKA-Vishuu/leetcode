@@ -11,40 +11,22 @@
  */
 class Solution {
 public:
-    vector<int> rightSideView(TreeNode* root) {
+    void helper(TreeNode* root, int level, vector<int>& vec){
         if(root == NULL){
-            return {};
-        }
-        
-        queue<pair<TreeNode*, int>> q;
-        q.push({root, 0});
-
-        // level, data
-        map<int, int> nodes;
-
-        while(!(q.empty())){
-            TreeNode* temp = q.front().first;
-            int level = q.front().second;
-            q.pop();
-
-            if(nodes.find(level) == nodes.end()){
-                nodes[level] = temp->val;
-            }
-
-            if(temp->right != NULL){
-                q.push({temp->right, level+1});
-            }
-
-            if(temp->left != NULL){
-                q.push({temp->left, level+1});
-            }
+            return;
         }
 
-        vector<int> vec;
-        for(auto p: nodes){
-            vec.push_back(p.second);
+        if(level == vec.size()){
+            vec.push_back(root->val);
         }
 
-        return vec;
+        helper(root->right, level+1, vec);
+        helper(root->left, level+1, vec);
+    }
+    vector<int> rightSideView(TreeNode* root) {
+        vector<int> ans;
+        helper(root, 0, ans);
+
+        return ans;
     }
 };
