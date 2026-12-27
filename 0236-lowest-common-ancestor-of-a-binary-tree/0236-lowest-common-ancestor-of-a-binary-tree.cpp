@@ -18,20 +18,15 @@ public:
         TreeNode* right = lowestCommonAncestor(root->right, p, q);
 
 
-        if((left != NULL) && (right != NULL)){
-            return root;
+        if(left == NULL){
+            return right;
         }
-        
-        else if((left == NULL) && (right == NULL)){
-            return NULL;
+
+        else if(right == NULL){
+            return left;
         }
         else{
-            if(left == NULL){
-                return right;
-            }
-            else{
-                return left;
-            }
+            return root;
         }
     }
 };
