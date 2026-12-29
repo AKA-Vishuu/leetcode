@@ -40,13 +40,13 @@ public:
         // we use a hashmap, ki humne uss node ko visit kiya h yaa nhi 
 
         unordered_map<TreeNode*, bool> visited;
-        visited[target] = true;
 
         queue<TreeNode*> q;
         q.push(target);
 
-        int distance = 1;
-        while(!(q.empty())){
+        visited[target] = true;
+
+        while(k--){
             int size = q.size();
 
             for(int i=0; i<size; i++){
@@ -71,10 +71,6 @@ public:
                     visited[parents_Node[temp]] = true;
                 }
             }
-            if(distance == k){
-                break;
-            }
-            distance++;
         }
         
         vector<int> vec;
